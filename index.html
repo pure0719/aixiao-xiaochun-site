@@ -1,0 +1,1339 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>爱笑的小纯 | 个人 AI 工具集</title>
+  <meta name="description" content="爱笑的小纯的个人 AI 工具集，帮助个人 IP 和企业老板实现自媒体的全链路效率闭环。">
+  <style>
+    :root {
+      --paper: #efe7d2;
+      --paper-warm: #ece4cf;
+      --paper-dark: #ddd2b6;
+      --bone: #f7f1de;
+      --ink: #15140f;
+      --ink-soft: #2a2620;
+      --ink-mute: #5a5448;
+      --ink-faint: #8b8676;
+      --coral: #ed6f5c;
+      --coral-soft: #f08e7c;
+      --mustard: #e9b94a;
+      --olive: #6e7448;
+      --line: rgba(21, 20, 15, 0.16);
+      --line-strong: rgba(21, 20, 15, 0.28);
+      --shadow: 0 30px 60px rgba(21, 20, 15, 0.12);
+      font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18% 8%, rgba(106, 92, 56, 0.08), transparent 28rem),
+        radial-gradient(circle at 86% 24%, rgba(237, 111, 92, 0.08), transparent 24rem),
+        var(--paper);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.055;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.52'/%3E%3C/svg%3E");
+      z-index: 10;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 20px;
+      min-height: 38px;
+      border-bottom: 1px solid var(--line);
+      padding: 0 clamp(24px, 5vw, 64px);
+      color: var(--ink-faint);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .meta-strip strong { color: var(--ink-soft); font-weight: 700; }
+    .meta-strip .center { justify-self: center; }
+    .meta-strip .right { justify-self: end; display: inline-flex; align-items: center; gap: 8px; }
+
+    .pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--coral);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .35; }
+    }
+
+    .nav {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 28px;
+      padding: 22px clamp(24px, 5vw, 64px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: 0;
+      font-size: 34px;
+    }
+
+    .brand .mark {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      color: var(--coral);
+    }
+
+    .nav-links {
+      justify-self: end;
+      display: flex;
+      gap: 18px;
+      color: var(--ink-mute);
+      font-size: 13px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 42px;
+      border-radius: 999px;
+      padding: 12px 20px;
+      border: 1px solid rgba(21, 20, 15, 0.22);
+      font-size: 14px;
+      font-weight: 800;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover { transform: translateY(-1px); border-color: var(--line-strong); }
+    .btn.primary { background: var(--coral); color: #fff; border-color: var(--coral); box-shadow: 0 14px 26px rgba(237, 111, 92, 0.18); }
+    .btn.primary:hover { background: #df604e; }
+
+    main {
+      padding-inline: clamp(24px, 5vw, 64px);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: .82fr 1.18fr;
+      gap: clamp(24px, 4vw, 58px);
+      align-items: stretch;
+      min-height: calc(100vh - 132px);
+      padding: 30px 0 46px;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      min-width: 0;
+      padding-top: 36px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--coral);
+      font-size: 11px;
+      line-height: 1.2;
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: var(--coral);
+      flex: 0 0 auto;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+
+    h1 {
+      margin-top: 28px;
+      max-width: 760px;
+      font-size: 104px;
+      line-height: .92;
+      letter-spacing: 0;
+      font-weight: 900;
+    }
+
+    .serif {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    .dot { color: var(--coral); }
+
+    .lead {
+      max-width: 610px;
+      margin-top: 30px;
+      color: var(--ink-soft);
+      font-size: 22px;
+      line-height: 1.65;
+      font-weight: 420;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin-top: 30px;
+    }
+
+    .metric {
+      padding: 18px 18px 20px 0;
+      min-width: 0;
+      border-right: 1px solid var(--line);
+    }
+
+    .metric:last-child { border-right: 0; padding-left: 18px; }
+    .metric:nth-child(2) { padding-left: 18px; }
+
+    .metric b {
+      display: block;
+      font-size: 42px;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 8px;
+      color: var(--ink-mute);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .achievement-panel {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      border: 1px solid rgba(21, 20, 15, .14);
+      background: rgba(247, 241, 222, .52);
+      box-shadow: 0 18px 44px rgba(21, 20, 15, .06);
+    }
+
+    .achievement {
+      display: grid;
+      grid-template-columns: 46px 118px 1fr;
+      gap: 14px;
+      align-items: baseline;
+      padding: 11px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .achievement:last-of-type { border-bottom: 0; }
+
+    .achievement b {
+      color: var(--coral);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      font-style: italic;
+      line-height: 1;
+    }
+
+    .achievement strong {
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .achievement span {
+      color: var(--ink-mute);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .achievement-slogan {
+      position: relative;
+      display: grid;
+      grid-template-columns: .72fr .28fr;
+      gap: 24px;
+      align-items: end;
+      min-height: 250px;
+      margin-top: 18px;
+      padding: 24px 26px 26px;
+      overflow: hidden;
+      border: 1px solid rgba(21, 20, 15, .14);
+      background:
+        linear-gradient(115deg, rgba(237, 111, 92, .11), transparent 42%),
+        rgba(247, 241, 222, .46);
+    }
+
+    .achievement-slogan::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -70px;
+      width: 230px;
+      height: 230px;
+      border: 1px solid rgba(237, 111, 92, .36);
+      border-radius: 999px;
+    }
+
+    .achievement-slogan strong {
+      position: relative;
+      z-index: 1;
+      display: block;
+      max-width: 720px;
+      font-size: 54px;
+      line-height: 1.03;
+      letter-spacing: 0;
+      font-weight: 900;
+    }
+
+    .achievement-slogan span {
+      position: relative;
+      z-index: 1;
+      display: block;
+      color: var(--ink-mute);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .achievement-tags {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-self: start;
+      justify-self: end;
+      max-width: 230px;
+    }
+
+    .achievement-tags em {
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--coral);
+      background: rgba(239, 231, 210, .64);
+      font-size: 11px;
+      font-style: normal;
+      font-weight: 900;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .portrait-wrap {
+      position: relative;
+      min-height: min(720px, calc(100vh - 150px));
+      border: 0;
+      background: transparent;
+      padding: 0;
+      box-shadow: none;
+    }
+
+    .portrait {
+      position: relative;
+      height: 100%;
+      min-height: 600px;
+      overflow: visible;
+      background: transparent;
+    }
+
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 48%;
+      display: block;
+      filter: saturate(.9) contrast(.98);
+      transform: translateY(-42px) scale(1.04);
+      transform-origin: center top;
+      -webkit-mask-image: radial-gradient(ellipse at 51% 56%, #000 55%, rgba(0, 0, 0, .84) 70%, transparent 88%);
+      mask-image: radial-gradient(ellipse at 51% 56%, #000 55%, rgba(0, 0, 0, .84) 70%, transparent 88%);
+    }
+
+    .portrait::before {
+      content: "";
+      position: absolute;
+      inset: 12% -4% 2% 13%;
+      background:
+        linear-gradient(135deg, rgba(237, 111, 92, .14), transparent 46%),
+        rgba(247, 241, 222, .32);
+      border-radius: 999px 999px 42px 42px;
+      filter: blur(2px);
+      z-index: -1;
+    }
+
+    .portrait::after {
+      content: "AI TOOLKIT / IP DIAGNOSIS / CONTENT OPS";
+      position: absolute;
+      top: 34px;
+      right: 4px;
+      width: min(420px, 62%);
+      padding: 14px 18px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      color: var(--ink-faint);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      line-height: 1.5;
+      letter-spacing: .12em;
+      text-align: right;
+      z-index: 2;
+    }
+
+    .index-card {
+      width: min(440px, 100%);
+      margin-top: 22px;
+      background: rgba(247, 241, 222, .68);
+      border: 1px solid rgba(21, 20, 15, .14);
+      padding: 14px 18px;
+      box-shadow: 0 18px 44px rgba(21, 20, 15, .07);
+      backdrop-filter: blur(12px);
+    }
+
+    .index-card p {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink-mute);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .index-card p:last-child { border-bottom: 0; }
+    .index-card strong { color: var(--coral); font-family: Georgia, "Times New Roman", serif; font-style: italic; }
+    .index-card span { text-align: right; }
+
+    section {
+      padding: 104px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .sec-rule {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 36px;
+      color: var(--ink-faint);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .sec-rule .roman {
+      color: var(--coral);
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 16px;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: .92fr 1.08fr;
+      gap: clamp(28px, 5vw, 72px);
+      align-items: end;
+      margin-bottom: 42px;
+    }
+
+    h2 {
+      font-size: 82px;
+      line-height: .98;
+      letter-spacing: 0;
+      font-weight: 900;
+      max-width: 860px;
+    }
+
+    .section-head p,
+    .body-copy {
+      color: var(--ink-soft);
+      font-size: 16px;
+      line-height: 1.75;
+      max-width: 720px;
+    }
+
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .step {
+      position: relative;
+      padding: 26px 24px 30px;
+      min-height: 220px;
+      border-right: 1px solid var(--line);
+    }
+
+    .step:last-child { border-right: 0; }
+    .step .num {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      color: var(--coral);
+      font-size: 18px;
+    }
+
+    .step h3 {
+      margin-top: 26px;
+      font-size: 24px;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    .step p {
+      margin-top: 16px;
+      color: var(--ink-mute);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      position: relative;
+      min-height: 250px;
+      background: var(--bone);
+      border: 1px solid rgba(21, 20, 15, .1);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: inset 0 0 0 1px rgba(21, 20, 15, .025);
+      transition: transform .18s ease, border-color .18s ease;
+    }
+
+    .card:hover { transform: translateY(-3px); border-color: rgba(237, 111, 92, .38); }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .card .num {
+      color: var(--coral);
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 16px;
+    }
+
+    .tag {
+      color: var(--ink-faint);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .card h3 {
+      font-size: 26px;
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .card p {
+      margin-top: 16px;
+      color: var(--ink-mute);
+      font-size: 14px;
+      line-height: 1.68;
+    }
+
+    .case-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+      padding-right: 38px;
+    }
+
+    .case-link {
+      display: inline-flex;
+      align-items: center;
+      max-width: 100%;
+      min-height: 28px;
+      padding: 6px 10px;
+      border: 1px solid rgba(21, 20, 15, .14);
+      border-radius: 999px;
+      color: var(--ink-soft);
+      background: rgba(239, 231, 210, .55);
+      font-size: 12px;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+      transition: border-color .18s ease, color .18s ease, background .18s ease;
+    }
+
+    .case-link:hover {
+      color: var(--coral);
+      border-color: rgba(237, 111, 92, .45);
+      background: rgba(237, 111, 92, .08);
+    }
+
+    .arrow {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      color: var(--ink-mute);
+      transition: background .18s ease, color .18s ease, border-color .18s ease;
+    }
+
+    .card:hover .arrow {
+      background: var(--coral);
+      color: #fff;
+      border-color: var(--coral);
+    }
+
+    .audience {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .audience-panel {
+      background: var(--ink);
+      color: #fff;
+      border-radius: 24px;
+      padding: clamp(28px, 4vw, 48px);
+      min-height: 430px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .audience-panel.alt {
+      background: var(--bone);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .audience-panel h3 {
+      max-width: 520px;
+      font-size: 58px;
+      line-height: .98;
+      letter-spacing: 0;
+    }
+
+    .audience-panel ul {
+      display: grid;
+      gap: 14px;
+      margin: 36px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .audience-panel li {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 12px;
+      align-items: start;
+      color: rgba(255, 255, 255, .78);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .audience-panel.alt li { color: var(--ink-mute); }
+    .audience-panel li::before {
+      content: attr(data-k);
+      color: var(--coral);
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+    }
+
+    .delivery-board {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .delivery-title {
+      background: var(--ink);
+      color: #fff;
+      border-radius: 22px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 460px;
+    }
+
+    .delivery-title h2 {
+      font-size: 54px;
+      line-height: 1.02;
+      max-width: 300px;
+    }
+
+    .delivery-title p {
+      color: rgba(255, 255, 255, .72);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .delivery-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .delivery-card {
+      background: var(--bone);
+      border: 1px solid rgba(21, 20, 15, .1);
+      border-radius: 18px;
+      padding: 24px;
+      min-height: 220px;
+    }
+
+    .delivery-card span {
+      color: var(--coral);
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 17px;
+    }
+
+    .delivery-card h3 {
+      margin-top: 34px;
+      font-size: 24px;
+      line-height: 1.15;
+    }
+
+    .delivery-card p {
+      margin-top: 14px;
+      color: var(--ink-mute);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .contact-main {
+      background: var(--bone);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: clamp(28px, 5vw, 54px);
+    }
+
+    .contact-main h2 { max-width: 980px; }
+
+    .contact-list {
+      margin-top: 38px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .contact-item {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 16px;
+      align-items: center;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      min-width: 0;
+    }
+
+    .platform-icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      background: var(--bone);
+      border: 1px solid rgba(21, 20, 15, .08);
+    }
+
+    .platform-icon svg {
+      width: 34px;
+      height: 34px;
+      display: block;
+    }
+
+    .contact-item div span {
+      display: block;
+      color: var(--ink-faint);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .contact-item b {
+      display: block;
+      margin-top: 10px;
+      font-size: 27px;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+    }
+
+    .quote-card {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 28px;
+      background: var(--paper-warm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 360px;
+    }
+
+    .quote-card p {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 42px;
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    .quote-points {
+      display: grid;
+      gap: 10px;
+      margin: 22px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .quote-points li {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 11px 0;
+      border-top: 1px solid var(--line);
+      color: var(--ink-mute);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .quote-points b {
+      color: var(--coral);
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 700;
+    }
+
+    .quote-card small {
+      color: var(--ink-faint);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    footer {
+      padding: 42px clamp(24px, 5vw, 64px) 46px;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-word {
+      display: block;
+      font-weight: 900;
+      font-size: 72px;
+      line-height: 1;
+      letter-spacing: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .footer-meta {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      color: var(--ink-faint);
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 1279px) {
+      .meta-strip { grid-template-columns: 1fr auto; }
+      .meta-strip .center { display: none; }
+    }
+
+    @media (max-width: 960px) {
+      .brand { font-size: 28px; }
+      h1 { font-size: 82px; }
+      h2 { font-size: 64px; }
+      .lead { font-size: 19px; }
+      .metric b { font-size: 34px; }
+      .achievement {
+        grid-template-columns: 42px 108px 1fr;
+        gap: 12px;
+      }
+      .achievement-slogan {
+        grid-template-columns: 1fr;
+        min-height: 220px;
+      }
+      .achievement-slogan strong { font-size: 42px; }
+      .achievement-tags { justify-self: start; max-width: 100%; }
+      .audience-panel h3 { font-size: 46px; }
+      .contact-item b { font-size: 24px; }
+      .quote-card p { font-size: 34px; }
+      .footer-word { font-size: 56px; }
+      .nav { grid-template-columns: 1fr auto; }
+      .nav-links { display: none; }
+      .hero,
+      .section-head,
+      .contact-grid,
+      .audience,
+      .delivery-board {
+        grid-template-columns: 1fr;
+      }
+      .delivery-title { min-height: 280px; }
+      .delivery-title h2 { font-size: 44px; max-width: 520px; }
+      .hero { min-height: auto; }
+      .portrait-wrap { min-height: auto; }
+      .portrait { min-height: 660px; }
+      .portrait img { transform: translateY(-30px) scale(1.02); }
+      .workflow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .step:nth-child(2) { border-right: 0; }
+      .step:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
+      .tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contact-list, .delivery-list { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .meta-strip {
+        display: flex;
+        justify-content: space-between;
+        padding-inline: 18px;
+      }
+      .meta-strip .right { display: none; }
+      .nav { padding: 18px; gap: 14px; }
+      .brand { font-size: 22px; }
+      .btn { min-height: 38px; padding: 10px 14px; font-size: 13px; }
+      main { padding-inline: 18px; }
+      .hero { padding-top: 26px; gap: 34px; }
+      h1 { font-size: 58px; }
+      h2 { font-size: 44px; }
+      .lead { font-size: 16px; }
+      .metric b { font-size: 30px; }
+      .audience-panel h3 { font-size: 36px; }
+      .contact-item b { font-size: 21px; }
+      .quote-card p { font-size: 28px; }
+      .footer-word { font-size: 42px; }
+      .metric-strip,
+      .workflow,
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
+      .metric,
+      .metric:nth-child(2),
+      .metric:last-child {
+        padding: 16px 0;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .metric:last-child { border-bottom: 0; }
+      .achievement {
+        grid-template-columns: 38px 1fr;
+        gap: 8px 12px;
+      }
+      .achievement span { grid-column: 2; }
+      .achievement strong { white-space: normal; }
+      .achievement-slogan {
+        min-height: 190px;
+        padding: 20px;
+      }
+      .achievement-slogan strong { font-size: 32px; }
+      .portrait { min-height: 520px; }
+      .portrait img { transform: translateY(-18px) scale(1); }
+      .portrait::after { top: 12px; right: 0; width: 92%; font-size: 9.5px; }
+      .index-card { width: 100%; margin-top: 22px; }
+      section { padding: 78px 0; }
+      .sec-rule { gap: 14px; font-size: 9.5px; }
+      .sec-rule .center { display: none; }
+      .step,
+      .step:nth-child(2),
+      .step:nth-child(-n + 2) {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .step:last-child { border-bottom: 0; }
+      .card { min-height: 220px; }
+      .case-links { padding-right: 0; }
+      .delivery-title { border-radius: 18px; padding: 24px; }
+      .delivery-title h2 { font-size: 34px; }
+      .delivery-card { min-height: auto; }
+      .audience-panel { min-height: auto; border-radius: 18px; }
+      .contact-main, .quote-card { border-radius: 18px; }
+      .contact-item { grid-template-columns: 44px 1fr; padding: 14px; }
+      .platform-icon { width: 44px; height: 44px; border-radius: 14px; }
+      .platform-icon svg { width: 28px; height: 28px; }
+      footer { padding-inline: 18px; }
+      .footer-meta { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="meta-strip">
+      <span><strong>Vol. 01</strong> / Issue Nº 26</span>
+      <span class="center">Filed under AI tools · personal IP · content automation</span>
+      <span class="right"><i class="pulse"></i> Live toolkit · zh-CN</span>
+    </div>
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="#top"><span class="mark">Ø</span><span>爱笑的小纯</span></a>
+      <div class="nav-links">
+        <a href="#system">闭环系统</a>
+        <a href="#tools">工具集</a>
+        <a href="#audience">服务对象</a>
+        <a href="#contact">联系方式</a>
+      </div>
+      <a class="btn primary" href="https://my.feishu.cn/wiki/UQIOwAMu6ilQBMkeAo8cBBuAn9d" target="_blank" rel="noreferrer">飞书工具集 ↗</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div>
+          <span class="eyebrow">Personal AI Operator</span>
+          <h1 id="hero-title">把自媒体做成一套 <span class="serif">效率系统</span><span class="dot">.</span></h1>
+          <p class="lead">我是爱笑的小纯。用一组可复用的 AI 工具、Skill 和自动化工作流，帮助个人 IP 与企业老板从热点捕捉、选题判断、内容生产、发布分发到增长复盘，形成能持续运转的全链路闭环。</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#contact">预约沟通 ↗</a>
+            <a class="btn" href="#tools">查看工具地图</a>
+          </div>
+          <div class="index-card" aria-label="个人定位索引">
+            <p><strong>01</strong><span>AI 工具集作者</span></p>
+            <p><strong>02</strong><span>自媒体效率闭环</span></p>
+            <p><strong>03</strong><span>个人 IP 诊断</span></p>
+            <p><strong>04</strong><span>企业老板内容工作台</span></p>
+          </div>
+        </div>
+
+        <div class="metric-strip" aria-label="关键能力">
+          <div class="metric"><b>01</b><span>目标：把老板的表达力变成可复制的增长资产</span></div>
+          <div class="metric"><b>04</b><span>内容生产形态：图文、口播、动画讲解、关键帧混剪</span></div>
+          <div class="metric"><b>09</b><span>核心工具模块，覆盖从热点到获客的内容运营链路</span></div>
+        </div>
+        <div class="achievement-panel" aria-label="爱笑的小纯个人成就">
+          <div class="achievement"><b>01</b><strong>黑客松 TOP3</strong><span>AI 创业森林黑客松，带领 10 个全员大厂背景团队斩获万元奖金与投资人意向。</span></div>
+          <div class="achievement"><b>02</b><strong>AI Builder</strong><span>独立完成自媒体全链路工具集的全栈开发，并跑通闭环变现。</span></div>
+          <div class="achievement"><b>03</b><strong>直播操盘手</strong><span>孵化多个账号从 0 到 1 起号并成功变现，操盘带货直播实现成交水位跃迁。</span></div>
+          <div class="achievement"><b>04</b><strong>个人 IP</strong><span>不到一个月涨粉 2 万，私域 5000+ 粉丝，产出多个 10 万+ 爆款视频。</span></div>
+          <div class="achievement"><b>05</b><strong>复合背景</strong><span>985 研究生，拥有跨国外企、头部互联网与 AI 创业跨界经历。</span></div>
+        </div>
+        <div class="achievement-slogan" aria-label="爱笑的小纯个人主张">
+          <div>
+            <strong>把经验做成系统，把流量做成资产。</strong>
+            <span>从内容操盘、AI 工具开发到个人 IP 增长，小纯把一线增长经验沉淀成可复制的自媒体工作流。</span>
+          </div>
+          <div class="achievement-tags" aria-hidden="true">
+            <em>AI Builder</em>
+            <em>IP Growth</em>
+            <em>Live Commerce</em>
+            <em>Full-stack Ops</em>
+          </div>
+        </div>
+      </div>
+
+      <figure class="portrait-wrap" aria-label="爱笑的小纯个人头像">
+        <div class="portrait">
+          <img src="./aixiao-xiaochun-portrait.png" alt="爱笑的小纯个人头像">
+        </div>
+      </figure>
+    </section>
+
+    <section id="system" aria-labelledby="system-title">
+      <div class="sec-rule"><span class="roman">I.</span><span class="center">Operating system / four-stage loop</span><span>001 / 005</span></div>
+      <div class="section-head">
+        <h2 id="system-title">从灵感到成交，不靠临场发挥<span class="dot">.</span></h2>
+        <p>这套工具集的核心不是“多做几条内容”，而是把内容经营拆成可诊断、可生产、可分发、可复盘的工作台。人负责判断与表达，AI 负责提速、放大和持续执行。</p>
+      </div>
+      <div class="workflow">
+        <article class="step">
+          <span class="num">01</span>
+          <h3>追热点</h3>
+          <p>跟踪 AI 行业与自媒体话题热点，筛出和账号定位、商业目标真正相关的内容机会。</p>
+        </article>
+        <article class="step">
+          <span class="num">02</span>
+          <h3>诊断 IP</h3>
+          <p>输入账号昵称即可聚合账号数据，判断内容结构、爆款基因、受众认知与增长瓶颈。</p>
+        </article>
+        <article class="step">
+          <span class="num">03</span>
+          <h3>批量生产</h3>
+          <p>用风格蒸馏、爆款复刻、数字人/真人口播、动画讲解和关键帧混剪降低生产成本。</p>
+        </article>
+        <article class="step">
+          <span class="num">04</span>
+          <h3>发布获客</h3>
+          <p>把公众号、小红书、视频号、抖音、B站等平台串起来，让内容发布与线索承接自动化。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="tools" aria-labelledby="tools-title">
+      <div class="sec-rule"><span class="roman">II.</span><span class="center">Toolkit catalogue / Feishu source table</span><span>002 / 005</span></div>
+      <div class="section-head">
+        <h2 id="tools-title">个人 AI 工具集，不是摆设，是工作流<span class="dot">.</span></h2>
+        <p>来自飞书工具表的能力被重新整理为九个模块：从行业洞察，到 IP 建模，再到爆款内容制作、多平台分发和企业定制工作台。</p>
+      </div>
+      <div class="tools-grid">
+        <article class="card">
+          <div class="card-top"><span class="num">01</span><span class="tag">HTML / PDF</span></div>
+          <h3>热点追踪</h3>
+          <p>追踪 AI 行业热点与自媒体话题热点，快速生成可阅读的热点报告、选题地图和内容方向。</p>
+          <div class="case-links">
+            <a class="case-link" href="https://my.feishu.cn/wiki/UQIOwAMu6ilQBMkeAo8cBBuAn9d" target="_blank" rel="noreferrer">案例：AI 行业热点表</a>
+            <a class="case-link" href="file:///Users/pureliu/Documents/Codex/2026-06-07/codex-threads-019e59ce-61ba-7251-adcf/outputs/creator-magazine.html">案例：创作者热点杂志页</a>
+          </div>
+          <span class="arrow">↗</span>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="num">02</span><span class="tag">Web Tool</span></div>
+          <h3>IP 诊断</h3>
+          <p>针对单个 IP 做网页版本诊断，输入账号昵称即可获取账号全量数据，适合定制化深度分析。</p>
+          <div class="case-links">
+            <a class="case-link" href="https://my.feishu.cn/wiki/UQIOwAMu6ilQBMkeAo8cBBuAn9d" target="_blank" rel="noreferrer">案例：账号昵称全量数据诊断</a>
+            <span class="case-link">状态：客户定制开发</span>
+          </div>
+          <span class="arrow">↗</span>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="num">03</span><span class="tag">Skill</span></div>
+          <h3>IP 蒸馏</h3>
+          <p>复刻金枪大叔式强判断表达，也可拓展为任意公开 IP 的风格拆解与表达迁移。</p>
+          <div class="case-links">
+            <span class="case-link">案例：金枪大叔风格蒸馏</span>
+            <span class="case-link">可扩展：任意公开 IP</span>
+          </div>
+          <span class="arrow">↗</span>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="num">04</span><span class="tag">Skill</span></div>
+          <h3>爆款复刻</h3>
+          <p>输入链接即可提取内容结构、钩子、节奏和话术，生成可二创的爆款复刻版本。</p>
+          <div class="case-links">
+            <span class="case-link">输入：公开视频/图文链接</span>
+            <span class="case-link">输出：标题 + 结构 + 脚本</span>
+          </div>
+          <span class="arrow">↗</span>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="num">05</span><span class="tag">Video Flow</span></div>
+          <h3>爆款制作</h3>
+          <p>支持数字人口播、真人口播、动画讲解、素材混剪、爆款视频关键帧混剪等生产链路。</p>
+          <div class="case-links">
+            <span class="case-link">案例：HyperFrames + 归藏卡片</span>
+            <span class="case-link">案例：video-to-talking-window-tutorial</span>
+          </div>
+          <span class="arrow">↗</span>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="num">06</span><span class="tag">Knowledge</span></div>
+          <h3>问答系统</h3>
+          <p>基于 200 万自媒体入局知识库建立问道索引，为新人入局、账号定位和内容决策提供支撑。</p>
+          <div class="case-links">
+            <span class="case-link">案例：200 万知识库问道索引</span>
+            <span class="case-link">用途：自媒体入局陪跑</span>
+          </div>
+          <span class="arrow">↗</span>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="num">07</span><span class="tag">Automation</span></div>
+          <h3>获客系统</h3>
+          <p>提供主题或链接后自动完成公众号、小红书等平台发布链路，并支持配置后每日定时运行。</p>
+          <div class="case-links">
+            <span class="case-link">案例：公众号全链路发布</span>
+            <span class="case-link">案例：小红书全链路发布</span>
+          </div>
+          <span class="arrow">↗</span>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="num">08</span><span class="tag">Distribution</span></div>
+          <h3>多平台发布</h3>
+          <p>同一作品适配并分发到视频号、抖音、B站、小红书等渠道，减少重复搬运和格式调整。</p>
+          <div class="case-links">
+            <span class="case-link">平台：视频号 / 抖音 / B站</span>
+            <span class="case-link">平台：小红书 / 公众号</span>
+          </div>
+          <span class="arrow">↗</span>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="num">09</span><span class="tag">B2B Custom</span></div>
+          <h3>全链路工作台</h3>
+          <p>面向企业老板和小 B 业务定制内容工作台，例如茶叶 IP 的从选题到发布的经营系统。</p>
+          <div class="case-links">
+            <span class="case-link">案例：小 B 茶叶 IP 工作台</span>
+            <span class="case-link">交付：B 端定制产品</span>
+          </div>
+          <span class="arrow">↗</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="audience" aria-labelledby="audience-title">
+      <div class="sec-rule"><span class="roman">III.</span><span class="center">Who it is built for / practical outcomes</span><span>003 / 005</span></div>
+      <div class="section-head">
+        <h2 id="audience-title">服务个人 IP，也服务企业老板<span class="dot">.</span></h2>
+        <p>如果你已经知道内容很重要，但卡在“怎么持续做、怎么做出辨识度、怎么和成交连接起来”，这套工具集就是把中间的重复劳动和判断框架产品化。</p>
+      </div>
+      <div class="audience">
+        <article class="audience-panel">
+          <div>
+            <span class="eyebrow">For personal IP</span>
+            <h3>让一个人，也能像内容团队一样运转。</h3>
+          </div>
+          <ul>
+            <li data-k="01">找到自己的表达母题、观点风格和高频内容栏目。</li>
+            <li data-k="02">把爆款拆成可复用模板，降低每次从零开始的压力。</li>
+            <li data-k="03">用 AI 完成资料整理、脚本初稿、标题变体、图文结构和口播生产。</li>
+          </ul>
+        </article>
+        <article class="audience-panel alt">
+          <div>
+            <span class="eyebrow">For founders</span>
+            <h3>让老板的经验，变成可交付的内容资产。</h3>
+          </div>
+          <ul>
+            <li data-k="01">把业务认知、客户案例、产品方法论整理成持续输出的内容库。</li>
+            <li data-k="02">构建从内容发布到私域承接、线索触达和复盘优化的闭环。</li>
+            <li data-k="03">面向行业、品类和团队现状定制专属内容工作台。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="method-title">
+      <div class="sec-rule"><span class="roman">IV.</span><span class="center">Delivery style / human judgment plus AI speed</span><span>004 / 005</span></div>
+      <div class="delivery-board">
+        <div class="delivery-title">
+          <div>
+            <span class="eyebrow">Delivery</span>
+            <h2 id="method-title">先诊断，再搭系统<span class="dot">.</span></h2>
+          </div>
+          <p>不把 AI 当万能按钮，而是放进真实业务流程里：先确认定位、目标、内容资产和平台限制，再决定哪些环节自动化，哪些环节保留真人判断。</p>
+        </div>
+        <div class="delivery-list">
+          <article class="delivery-card">
+            <span>01</span>
+            <h3>诊断报告</h3>
+            <p>账号现状、内容资产、爆款样本、平台机会和增长瓶颈一次说清楚。</p>
+          </article>
+          <article class="delivery-card">
+            <span>02</span>
+            <h3>网页工具</h3>
+            <p>把可重复判断做成可打开、可操作、可复用的网页版本工作台。</p>
+          </article>
+          <article class="delivery-card">
+            <span>03</span>
+            <h3>专属 Skill</h3>
+            <p>沉淀你的表达风格、行业知识和制作流程，让团队按同一标准输出。</p>
+          </article>
+          <article class="delivery-card">
+            <span>04</span>
+            <h3>自动发布系统</h3>
+            <p>串起选题、脚本、物料、图文、视频和多平台分发，减少手工搬运。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="sec-rule"><span class="roman">V.</span><span class="center">Contact / collaboration entrance</span><span>005 / 005</span></div>
+      <div class="contact-grid">
+        <div class="contact-main">
+          <span class="eyebrow">Contact</span>
+          <h2 id="contact-title">想把自媒体变成系统，来找爱笑的小纯<span class="dot">.</span></h2>
+          <div class="contact-list">
+            <div class="contact-item">
+              <span class="platform-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" role="img"><path fill="#1AAD19" d="M25.7 14.5c-11.2 0-20.2 7.2-20.2 16.1 0 5.1 3 9.8 7.7 12.7l-1.6 5.8 6.8-3.4c2.3.7 4.8 1.1 7.4 1.1 11.2 0 20.2-7.2 20.2-16.1S36.9 14.5 25.7 14.5Z"/><path fill="#111" opacity=".14" d="M50.3 32.7c5.2 2.8 8.4 7.3 8.4 12.3 0 8-8.1 14.5-18 14.5-2.3 0-4.5-.4-6.5-1l-6.1 3 1.4-5.2c-3.1-2-5.4-4.7-6.6-7.7h2.8c12.7 0 23.1-8.1 24.6-15.9Z"/><circle cx="18.7" cy="28.7" r="2.1" fill="#fff"/><circle cx="32.3" cy="28.7" r="2.1" fill="#fff"/></svg>
+              </span>
+              <div><span>微信</span><b>liuchunpure</b></div>
+            </div>
+            <div class="contact-item">
+              <span class="platform-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" role="img"><rect x="10" y="8" width="44" height="50" rx="10" fill="#1AAD19"/><rect x="18" y="18" width="28" height="4" rx="2" fill="#fff"/><rect x="18" y="29" width="28" height="4" rx="2" fill="#fff"/><rect x="18" y="40" width="18" height="4" rx="2" fill="#fff"/></svg>
+              </span>
+              <div><span>公众号</span><b>爱笑的小纯</b></div>
+            </div>
+            <div class="contact-item">
+              <span class="platform-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" role="img"><path fill="#00F2EA" d="M36 10v31.7c0 8-6.5 14.5-14.5 14.5S7 49.7 7 41.7s6.5-14.5 14.5-14.5c1.2 0 2.3.1 3.4.4v8.8a6 6 0 1 0 3.2 5.3V10h7.9Z"/><path fill="#FF0050" d="M43.5 18.1c3.2 4.8 7.5 7.5 13.5 8.1v8.7c-5.3-.2-9.9-1.7-13.5-4.3v12.1c0 8-6.5 14.5-14.5 14.5-3.3 0-6.3-1.1-8.8-2.9a14.5 14.5 0 0 0 21.1-12.9V18.1h2.2Z"/><path fill="#111" d="M36 10c.9 6.3 4 11.2 9.6 14.4 3.2 1.8 6.8 2.8 11.4 2.8v8.4c-4.7 0-9-1-12.9-3v10.1c0 8-6.5 14.5-14.5 14.5S15.1 50.7 15.1 42.7s6.5-14.5 14.5-14.5c1 0 2 .1 3 .3v8.5a6 6 0 1 0 3.4 5.5V10Z"/></svg>
+              </span>
+              <div><span>抖音</span><b>爱笑的小纯</b></div>
+            </div>
+          </div>
+        </div>
+        <aside class="quote-card">
+          <p>“内容不是灵感游戏，是一套可以被训练、复用、放大的经营系统。”</p>
+          <ul class="quote-points">
+            <li><b>01</b><span>先做账号与业务诊断</span></li>
+            <li><b>02</b><span>再搭工具、Skill 与发布链路</span></li>
+            <li><b>03</b><span>最后交给日常内容运营持续复盘</span></li>
+          </ul>
+          <small>Edited by Aixiao Xiaochun · FIN.</small>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong class="footer-word">爱笑的小纯.</strong>
+    <div class="footer-meta">
+      <span>Pure AI Toolkit · 2026</span>
+      <span>WeChat liuchunpure · 公众号 / 抖音 爱笑的小纯</span>
+    </div>
+  </footer>
+</body>
+</html>
