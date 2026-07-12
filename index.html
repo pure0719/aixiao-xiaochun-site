@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>爱笑的小纯 | 个人 AI 工具集</title>
   <meta name="description" content="爱笑的小纯的个人 AI 工具集，帮助个人 IP 和企业老板实现自媒体的全链路效率闭环。">
+  <meta name="application-version" content="1.1.0">
   <style>
     :root {
       --paper: #efe7d2;
@@ -143,14 +144,18 @@
 
     .hero {
       display: grid;
-      grid-template-columns: .82fr 1.18fr;
-      gap: clamp(24px, 4vw, 58px);
-      align-items: stretch;
-      min-height: calc(100vh - 132px);
+      grid-template-columns: minmax(0, 1fr) 320px;
+      grid-template-areas:
+        "intro portrait"
+        "proof proof";
+      gap: 42px;
+      align-items: start;
+      min-height: auto;
       padding: 30px 0 46px;
     }
 
     .hero-copy {
+      grid-area: intro;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
@@ -182,9 +187,9 @@
 
     h1 {
       margin-top: 28px;
-      max-width: 760px;
-      font-size: 104px;
-      line-height: .92;
+      max-width: 1040px;
+      font-size: 128px;
+      line-height: .94;
       letter-spacing: 0;
       font-weight: 900;
     }
@@ -199,11 +204,11 @@
     .dot { color: var(--coral); }
 
     .lead {
-      max-width: 610px;
+      max-width: 900px;
       margin-top: 30px;
       color: var(--ink-soft);
-      font-size: 22px;
-      line-height: 1.65;
+      font-size: 24px;
+      line-height: 1.62;
       font-weight: 420;
     }
 
@@ -212,38 +217,6 @@
       flex-wrap: wrap;
       gap: 12px;
       margin-top: 28px;
-    }
-
-    .metric-strip {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      margin-top: 30px;
-    }
-
-    .metric {
-      padding: 18px 18px 20px 0;
-      min-width: 0;
-      border-right: 1px solid var(--line);
-    }
-
-    .metric:last-child { border-right: 0; padding-left: 18px; }
-    .metric:nth-child(2) { padding-left: 18px; }
-
-    .metric b {
-      display: block;
-      font-size: 42px;
-      line-height: 1;
-      letter-spacing: 0;
-    }
-
-    .metric span {
-      display: block;
-      margin-top: 8px;
-      color: var(--ink-mute);
-      font-size: 12px;
-      line-height: 1.45;
     }
 
     .achievement-panel {
@@ -359,8 +332,13 @@
     }
 
     .portrait-wrap {
+      grid-area: portrait;
       position: relative;
-      min-height: min(720px, calc(100vh - 150px));
+      width: 320px;
+      min-height: 410px;
+      margin-top: 78px;
+      justify-self: end;
+      align-self: start;
       border: 0;
       background: transparent;
       padding: 0;
@@ -369,21 +347,19 @@
 
     .portrait {
       position: relative;
-      height: 100%;
-      min-height: 600px;
+      height: auto;
+      min-height: 410px;
       overflow: visible;
       background: transparent;
     }
 
     .portrait img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 50% 48%;
+      height: auto;
+      object-fit: contain;
       display: block;
       filter: saturate(.9) contrast(.98);
-      transform: translateY(-42px) scale(1.04);
-      transform-origin: center top;
+      transform: none;
       -webkit-mask-image: radial-gradient(ellipse at 51% 56%, #000 55%, rgba(0, 0, 0, .84) 70%, transparent 88%);
       mask-image: radial-gradient(ellipse at 51% 56%, #000 55%, rgba(0, 0, 0, .84) 70%, transparent 88%);
     }
@@ -400,48 +376,65 @@
       z-index: -1;
     }
 
-    .portrait::after {
-      content: "AI TOOLKIT / IP DIAGNOSIS / CONTENT OPS";
-      position: absolute;
-      top: 34px;
-      right: 4px;
-      width: min(420px, 62%);
-      padding: 14px 18px;
+    .portrait::after { display: none; }
+
+    .hero-proof {
+      grid-area: proof;
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 18px;
+      align-items: stretch;
+      min-width: 0;
+    }
+
+    .metric-strip {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
-      color: var(--ink-faint);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px;
-      line-height: 1.5;
-      letter-spacing: .12em;
-      text-align: right;
-      z-index: 2;
     }
 
-    .index-card {
-      width: min(440px, 100%);
-      margin-top: 22px;
-      background: rgba(247, 241, 222, .68);
-      border: 1px solid rgba(21, 20, 15, .14);
-      padding: 14px 18px;
-      box-shadow: 0 18px 44px rgba(21, 20, 15, .07);
-      backdrop-filter: blur(12px);
+    .metric {
+      min-width: 0;
+      padding: 24px 20px 26px;
+      border-right: 1px solid var(--line);
     }
 
-    .index-card p {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 0;
-      border-bottom: 1px solid var(--line);
+    .metric:first-child { padding-left: 0; }
+    .metric:last-child { border-right: 0; }
+
+    .metric strong {
+      display: block;
+      color: var(--coral);
+      font-size: 21px;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 13px;
       color: var(--ink-mute);
-      font-size: 12px;
-      line-height: 1.4;
+      font-size: 13px;
+      line-height: 1.55;
     }
 
-    .index-card p:last-child { border-bottom: 0; }
-    .index-card strong { color: var(--coral); font-family: Georgia, "Times New Roman", serif; font-style: italic; }
-    .index-card span { text-align: right; }
+    .hero-proof .achievement-panel,
+    .hero-proof .achievement-slogan {
+      margin-top: 0;
+    }
+
+    .hero-proof .achievement-slogan {
+      min-height: 100%;
+      grid-template-columns: 1fr;
+    }
+
+    .hero-proof .achievement-tags {
+      justify-self: start;
+      align-self: end;
+      max-width: 100%;
+    }
 
     section {
       padding: 104px 0;
@@ -615,24 +608,87 @@
       background: rgba(237, 111, 92, .08);
     }
 
-    .arrow {
+    .case-video {
+      position: relative;
+      margin-top: 18px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      border: 1px solid rgba(21, 20, 15, .14);
+      border-radius: 12px;
+      background: #171713;
+    }
+
+    .case-video video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #171713;
+    }
+
+    .case-video-label {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      padding: 6px 9px;
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(21, 20, 15, .78);
+      font-size: 10px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: .08em;
+      pointer-events: none;
+    }
+
+    .like-button {
       position: absolute;
       right: 18px;
       bottom: 18px;
-      width: 30px;
+      min-width: 48px;
       height: 30px;
+      padding: 0 10px;
       border: 1px solid var(--line);
       border-radius: 999px;
-      display: grid;
-      place-items: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
       color: var(--ink-mute);
+      background: transparent;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
       transition: background .18s ease, color .18s ease, border-color .18s ease;
     }
 
-    .card:hover .arrow {
+    .like-button:hover,
+    .like-button:focus-visible {
       background: var(--coral);
       color: #fff;
       border-color: var(--coral);
+      outline: none;
+    }
+
+    .like-button:active {
+      transform: scale(.96);
+    }
+
+    .like-button.is-liked {
+      background: var(--coral);
+      color: #fff;
+      border-color: var(--coral);
+    }
+
+    .like-button .like-icon {
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .like-button .like-count {
+      min-width: 1ch;
+      font-variant-numeric: tabular-nums;
     }
 
     .audience {
@@ -774,7 +830,7 @@
     .contact-list {
       margin-top: 38px;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
 
@@ -910,7 +966,6 @@
       h1 { font-size: 82px; }
       h2 { font-size: 64px; }
       .lead { font-size: 19px; }
-      .metric b { font-size: 34px; }
       .achievement {
         grid-template-columns: 42px 108px 1fr;
         gap: 12px;
@@ -934,12 +989,30 @@
       .delivery-board {
         grid-template-columns: 1fr;
       }
+      .hero {
+        grid-template-areas:
+          "intro"
+          "portrait"
+          "proof";
+      }
+      .hero-proof { grid-template-columns: 1fr; }
+      .metric-strip {
+        grid-column: auto;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .metric:nth-child(2) { border-right: 0; }
+      .metric:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
       .delivery-title { min-height: 280px; }
       .delivery-title h2 { font-size: 44px; max-width: 520px; }
       .hero { min-height: auto; }
-      .portrait-wrap { min-height: auto; }
-      .portrait { min-height: 660px; }
-      .portrait img { transform: translateY(-30px) scale(1.02); }
+      .portrait-wrap {
+        width: 180px;
+        min-height: 230px;
+        margin-top: 0;
+        justify-self: center;
+      }
+      .portrait { min-height: 230px; }
+      .portrait img { width: 100%; height: auto; transform: none; }
       .workflow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .step:nth-child(2) { border-right: 0; }
       .step:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
@@ -962,24 +1035,14 @@
       h1 { font-size: 58px; }
       h2 { font-size: 44px; }
       .lead { font-size: 16px; }
-      .metric b { font-size: 30px; }
       .audience-panel h3 { font-size: 36px; }
       .contact-item b { font-size: 21px; }
       .quote-card p { font-size: 28px; }
       .footer-word { font-size: 42px; }
-      .metric-strip,
       .workflow,
       .tools-grid {
         grid-template-columns: 1fr;
       }
-      .metric,
-      .metric:nth-child(2),
-      .metric:last-child {
-        padding: 16px 0;
-        border-right: 0;
-        border-bottom: 1px solid var(--line);
-      }
-      .metric:last-child { border-bottom: 0; }
       .achievement {
         grid-template-columns: 38px 1fr;
         gap: 8px 12px;
@@ -991,10 +1054,31 @@
         padding: 20px;
       }
       .achievement-slogan strong { font-size: 32px; }
-      .portrait { min-height: 520px; }
-      .portrait img { transform: translateY(-18px) scale(1); }
-      .portrait::after { top: 12px; right: 0; width: 92%; font-size: 9.5px; }
-      .index-card { width: 100%; margin-top: 22px; }
+      .portrait-wrap {
+        width: 120px;
+        min-height: 155px;
+      }
+      .portrait {
+        min-height: 155px;
+        display: grid;
+        place-items: center;
+      }
+      .portrait img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        transform: none;
+      }
+      .portrait::before { inset: 12%; border-radius: 999px; }
+      .portrait::after { display: none; }
+      .metric-strip { grid-template-columns: 1fr; }
+      .metric,
+      .metric:first-child {
+        padding: 18px 0;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .metric:last-child { border-bottom: 0; }
       section { padding: 78px 0; }
       .sec-rule { gap: 14px; font-size: 9.5px; }
       .sec-rule .center { display: none; }
@@ -1050,26 +1134,23 @@
             <a class="btn primary" href="#contact">预约沟通 ↗</a>
             <a class="btn" href="#tools">查看工具地图</a>
           </div>
-          <div class="index-card" aria-label="个人定位索引">
-            <p><strong>01</strong><span>AI 工具集作者</span></p>
-            <p><strong>02</strong><span>自媒体效率闭环</span></p>
-            <p><strong>03</strong><span>个人 IP 诊断</span></p>
-            <p><strong>04</strong><span>企业老板内容工作台</span></p>
-          </div>
+        </div>
+      </div>
+
+      <figure class="portrait-wrap" aria-label="爱笑的小纯个人头像">
+        <div class="portrait">
+          <img src="./aixiao-xiaochun-portrait.png" alt="爱笑的小纯个人头像">
+        </div>
+      </figure>
+
+      <div class="hero-proof">
+        <div class="metric-strip" aria-label="四大核心卖点">
+          <div class="metric"><strong>全链路工具</strong><span>九个核心模块，串起热点、诊断、生产、发布与获客。</span></div>
+          <div class="metric"><strong>内容生产</strong><span>覆盖图文、真人/数字人口播、动画讲解和关键帧混剪。</span></div>
+          <div class="metric"><strong>增长闭环</strong><span>把老板的经验与表达力，沉淀成可复制、可变现的内容资产。</span></div>
+          <div class="metric"><strong>企业定制</strong><span>为个人 IP 与企业老板搭建专属内容工作台和自动化流程。</span></div>
         </div>
 
-        <div class="metric-strip" aria-label="关键能力">
-          <div class="metric"><b>01</b><span>目标：把老板的表达力变成可复制的增长资产</span></div>
-          <div class="metric"><b>04</b><span>内容生产形态：图文、口播、动画讲解、关键帧混剪</span></div>
-          <div class="metric"><b>09</b><span>核心工具模块，覆盖从热点到获客的内容运营链路</span></div>
-        </div>
-        <div class="achievement-panel" aria-label="爱笑的小纯个人成就">
-          <div class="achievement"><b>01</b><strong>黑客松 TOP3</strong><span>AI 创业森林黑客松，带领 10 个全员大厂背景团队斩获万元奖金与投资人意向。</span></div>
-          <div class="achievement"><b>02</b><strong>AI Builder</strong><span>独立完成自媒体全链路工具集的全栈开发，并跑通闭环变现。</span></div>
-          <div class="achievement"><b>03</b><strong>直播操盘手</strong><span>孵化多个账号从 0 到 1 起号并成功变现，操盘带货直播实现成交水位跃迁。</span></div>
-          <div class="achievement"><b>04</b><strong>个人 IP</strong><span>不到一个月涨粉 2 万，私域 5000+ 粉丝，产出多个 10 万+ 爆款视频。</span></div>
-          <div class="achievement"><b>05</b><strong>复合背景</strong><span>985 研究生，拥有跨国外企、头部互联网与 AI 创业跨界经历。</span></div>
-        </div>
         <div class="achievement-slogan" aria-label="爱笑的小纯个人主张">
           <div>
             <strong>把经验做成系统，把流量做成资产。</strong>
@@ -1082,13 +1163,15 @@
             <em>Full-stack Ops</em>
           </div>
         </div>
-      </div>
 
-      <figure class="portrait-wrap" aria-label="爱笑的小纯个人头像">
-        <div class="portrait">
-          <img src="./aixiao-xiaochun-portrait.png" alt="爱笑的小纯个人头像">
+        <div class="achievement-panel" aria-label="爱笑的小纯个人成就">
+          <div class="achievement"><b>01</b><strong>黑客松 TOP3</strong><span>AI 创业森林黑客松，带领 10 个全员大厂背景团队斩获万元奖金与投资人意向。</span></div>
+          <div class="achievement"><b>02</b><strong>AI Builder</strong><span>独立完成自媒体全链路工具集的全栈开发，并跑通闭环变现。</span></div>
+          <div class="achievement"><b>03</b><strong>直播操盘手</strong><span>孵化多个账号从 0 到 1 起号并成功变现，操盘带货直播实现成交水位跃迁。</span></div>
+          <div class="achievement"><b>04</b><strong>个人 IP</strong><span>不到一个月涨粉 2 万，私域 5000+ 粉丝，产出多个 10 万+ 爆款视频。</span></div>
+          <div class="achievement"><b>05</b><strong>复合背景</strong><span>985 研究生，拥有跨国外企、头部互联网与 AI 创业跨界经历。</span></div>
         </div>
-      </figure>
+      </div>
     </section>
 
     <section id="system" aria-labelledby="system-title">
@@ -1132,91 +1215,172 @@
           <div class="card-top"><span class="num">01</span><span class="tag">HTML / PDF</span></div>
           <h3>热点追踪</h3>
           <p>追踪 AI 行业热点与自媒体话题热点，快速生成可阅读的热点报告、选题地图和内容方向。</p>
-          <div class="case-links">
-            <a class="case-link" href="https://my.feishu.cn/wiki/UQIOwAMu6ilQBMkeAo8cBBuAn9d" target="_blank" rel="noreferrer">案例：AI 行业热点表</a>
-            <a class="case-link" href="file:///Users/pureliu/Documents/Codex/2026-06-07/codex-threads-019e59ce-61ba-7251-adcf/outputs/creator-magazine.html">案例：创作者热点杂志页</a>
+          <div class="case-video">
+            <span class="case-video-label">实际案例 · 热点日报</span>
+            <video controls playsinline preload="metadata" aria-label="热点追踪实际案例视频">
+              <source src="./case-hotspot-preview.mp4" type="video/mp4">
+            </video>
           </div>
-          <span class="arrow">↗</span>
+          <div class="case-links">
+            <span class="case-link">核心亮点：AI 行业热点雷达</span>
+            <span class="case-link">核心亮点：创作者选题地图</span>
+          </div>
+          <button class="like-button" type="button" data-like-id="hotspot" aria-label="点赞热点追踪" title="点赞">
+            <span class="like-icon" aria-hidden="true">👍</span>
+            <span class="like-count">0</span>
+          </button>
         </article>
         <article class="card">
           <div class="card-top"><span class="num">02</span><span class="tag">Web Tool</span></div>
           <h3>IP 诊断</h3>
           <p>针对单个 IP 做网页版本诊断，输入账号昵称即可获取账号全量数据，适合定制化深度分析。</p>
-          <div class="case-links">
-            <a class="case-link" href="https://my.feishu.cn/wiki/UQIOwAMu6ilQBMkeAo8cBBuAn9d" target="_blank" rel="noreferrer">案例：账号昵称全量数据诊断</a>
-            <span class="case-link">状态：客户定制开发</span>
+          <div class="case-video">
+            <span class="case-video-label">实际案例 · 内容诊断演示</span>
+            <video controls playsinline preload="metadata" aria-label="IP 诊断实际案例视频">
+              <source src="./case-ip-diagnosis-preview.mp4" type="video/mp4">
+            </video>
           </div>
-          <span class="arrow">↗</span>
+          <div class="case-links">
+            <span class="case-link">核心亮点：输入昵称即诊断</span>
+            <span class="case-link">核心亮点：账号全量数据</span>
+          </div>
+          <button class="like-button" type="button" data-like-id="ip-diagnosis" aria-label="点赞 IP 诊断" title="点赞">
+            <span class="like-icon" aria-hidden="true">👍</span>
+            <span class="like-count">0</span>
+          </button>
         </article>
         <article class="card">
           <div class="card-top"><span class="num">03</span><span class="tag">Skill</span></div>
           <h3>IP 蒸馏</h3>
-          <p>复刻金枪大叔式强判断表达，也可拓展为任意公开 IP 的风格拆解与表达迁移。</p>
-          <div class="case-links">
-            <span class="case-link">案例：金枪大叔风格蒸馏</span>
-            <span class="case-link">可扩展：任意公开 IP</span>
+          <p>复刻金枪大叔式强判断表达，也可拓展为任意公开 IP 的风格拆解与表达迁移，一键做出网感爆款。</p>
+          <div class="case-video">
+            <span class="case-video-label">实际案例 · 金枪大叔风格蒸馏</span>
+            <video controls playsinline preload="metadata" aria-label="IP 蒸馏实际案例视频">
+              <source src="./case-ip-distillation-preview.mp4" type="video/mp4">
+            </video>
           </div>
-          <span class="arrow">↗</span>
+          <div class="case-links">
+            <span class="case-link">核心亮点：强判断表达复刻</span>
+            <span class="case-link">核心亮点：任意公开 IP 拓展</span>
+          </div>
+          <button class="like-button" type="button" data-like-id="ip-distillation" aria-label="点赞 IP 蒸馏" title="点赞">
+            <span class="like-icon" aria-hidden="true">👍</span>
+            <span class="like-count">0</span>
+          </button>
         </article>
         <article class="card">
           <div class="card-top"><span class="num">04</span><span class="tag">Skill</span></div>
           <h3>爆款复刻</h3>
-          <p>输入链接即可提取内容结构、钩子、节奏和话术，生成可二创的爆款复刻版本。</p>
-          <div class="case-links">
-            <span class="case-link">输入：公开视频/图文链接</span>
-            <span class="case-link">输出：标题 + 结构 + 脚本</span>
+          <p>输入作品链接即可提取内容结构、钩子、节奏和话术，生成可二创的爆款复刻版本。</p>
+          <div class="case-video">
+            <span class="case-video-label">实际案例 · 爆款内容复刻</span>
+            <video controls playsinline preload="metadata" aria-label="爆款复刻实际案例视频">
+              <source src="./case-viral-remake-preview.mp4" type="video/mp4">
+            </video>
           </div>
-          <span class="arrow">↗</span>
+          <div class="case-links">
+            <span class="case-link">核心亮点：爆款流量密码复刻</span>
+            <span class="case-link">核心亮点：脚本/结构像素级复刻</span>
+          </div>
+          <button class="like-button" type="button" data-like-id="viral-remake" aria-label="点赞爆款复刻" title="点赞">
+            <span class="like-icon" aria-hidden="true">👍</span>
+            <span class="like-count">0</span>
+          </button>
         </article>
         <article class="card">
           <div class="card-top"><span class="num">05</span><span class="tag">Video Flow</span></div>
           <h3>爆款制作</h3>
-          <p>支持数字人口播、真人口播、动画讲解、素材混剪、爆款视频关键帧混剪等生产链路。</p>
-          <div class="case-links">
-            <span class="case-link">案例：HyperFrames + 归藏卡片</span>
-            <span class="case-link">案例：video-to-talking-window-tutorial</span>
+          <p>支持数字人口播、真人口播、动画讲解、素材混剪、爆款视频关键帧混剪等多种生产链路。</p>
+          <div class="case-video">
+            <span class="case-video-label">实际案例 · AI 自动做视频类型三屏展示</span>
+            <video controls playsinline preload="metadata" aria-label="爆款制作实际案例视频">
+              <source src="./case-viral-production-preview.mp4" type="video/mp4">
+            </video>
           </div>
-          <span class="arrow">↗</span>
+          <div class="case-links">
+            <span class="case-link">核心亮点：AI全自动生产爆款素材</span>
+            <span class="case-link">核心亮点：矩阵账号规模化放大</span>
+          </div>
+          <button class="like-button" type="button" data-like-id="viral-production" aria-label="点赞爆款制作" title="点赞">
+            <span class="like-icon" aria-hidden="true">👍</span>
+            <span class="like-count">0</span>
+          </button>
         </article>
         <article class="card">
           <div class="card-top"><span class="num">06</span><span class="tag">Knowledge</span></div>
           <h3>问答系统</h3>
-          <p>基于 200 万自媒体入局知识库建立问道索引，为新人入局、账号定位和内容决策提供支撑。</p>
-          <div class="case-links">
-            <span class="case-link">案例：200 万知识库问道索引</span>
-            <span class="case-link">用途：自媒体入局陪跑</span>
+          <p>基于 500 万+ 自媒体入局知识库建立问道索引，为新人入局、账号定位和内容决策提供支撑。</p>
+          <div class="case-video">
+            <span class="case-video-label">实际案例 · 知识库问答系统</span>
+            <video controls playsinline preload="metadata" aria-label="问答系统实际案例视频">
+              <source src="./case-qa-preview.mp4" type="video/mp4">
+            </video>
           </div>
-          <span class="arrow">↗</span>
+          <div class="case-links">
+            <span class="case-link">核心亮点：500万+专家实操知识库</span>
+            <span class="case-link">核心亮点：贯穿自媒体IP起号全流程</span>
+          </div>
+          <button class="like-button" type="button" data-like-id="qa-system" aria-label="点赞问答系统" title="点赞">
+            <span class="like-icon" aria-hidden="true">👍</span>
+            <span class="like-count">0</span>
+          </button>
         </article>
         <article class="card">
           <div class="card-top"><span class="num">07</span><span class="tag">Automation</span></div>
           <h3>获客系统</h3>
           <p>提供主题或链接后自动完成公众号、小红书等平台发布链路，并支持配置后每日定时运行。</p>
-          <div class="case-links">
-            <span class="case-link">案例：公众号全链路发布</span>
-            <span class="case-link">案例：小红书全链路发布</span>
+          <div class="case-video">
+            <span class="case-video-label">实际案例 · 自动获客发布链路</span>
+            <video controls playsinline preload="metadata" aria-label="获客系统实际案例视频">
+              <source src="./case-lead-gen-preview.mp4" type="video/mp4">
+            </video>
           </div>
-          <span class="arrow">↗</span>
+          <div class="case-links">
+            <span class="case-link">核心亮点：适配多平台全自动发布</span>
+            <span class="case-link">核心亮点：内容获客的托管式工具</span>
+          </div>
+          <button class="like-button" type="button" data-like-id="lead-gen" aria-label="点赞获客系统" title="点赞">
+            <span class="like-icon" aria-hidden="true">👍</span>
+            <span class="like-count">0</span>
+          </button>
         </article>
         <article class="card">
           <div class="card-top"><span class="num">08</span><span class="tag">Distribution</span></div>
           <h3>多平台发布</h3>
           <p>同一作品适配并分发到视频号、抖音、B站、小红书等渠道，减少重复搬运和格式调整。</p>
-          <div class="case-links">
-            <span class="case-link">平台：视频号 / 抖音 / B站</span>
-            <span class="case-link">平台：小红书 / 公众号</span>
+          <div class="case-video">
+            <span class="case-video-label">实际案例 · 多平台分发链路</span>
+            <video controls playsinline preload="metadata" aria-label="多平台发布实际案例视频">
+              <source src="./case-distribution-preview.mp4" type="video/mp4">
+            </video>
           </div>
-          <span class="arrow">↗</span>
+          <div class="case-links">
+            <span class="case-link">核心亮点：抖音/视频号等7大平台同步发布</span>
+            <span class="case-link">核心亮点：一次发布享多平台流量</span>
+          </div>
+          <button class="like-button" type="button" data-like-id="distribution" aria-label="点赞多平台发布" title="点赞">
+            <span class="like-icon" aria-hidden="true">👍</span>
+            <span class="like-count">0</span>
+          </button>
         </article>
         <article class="card">
           <div class="card-top"><span class="num">09</span><span class="tag">B2B Custom</span></div>
           <h3>全链路工作台</h3>
           <p>面向企业老板和小 B 业务定制内容工作台，例如茶叶 IP 的从选题到发布的经营系统。</p>
-          <div class="case-links">
-            <span class="case-link">案例：小 B 茶叶 IP 工作台</span>
-            <span class="case-link">交付：B 端定制产品</span>
+          <div class="case-video">
+            <span class="case-video-label">实际案例 · 全链路工作台</span>
+            <video controls playsinline preload="metadata" aria-label="全链路工作台实际案例视频">
+              <source src="./case-workbench-preview.mp4" type="video/mp4">
+            </video>
           </div>
-          <span class="arrow">↗</span>
+          <div class="case-links">
+            <span class="case-link">核心亮点：自媒体原子能力打通串联</span>
+            <span class="case-link">核心亮点：B端客户的深度定制</span>
+          </div>
+          <button class="like-button" type="button" data-like-id="workbench" aria-label="点赞全链路工作台" title="点赞">
+            <span class="like-icon" aria-hidden="true">👍</span>
+            <span class="like-count">0</span>
+          </button>
         </article>
       </div>
     </section>
@@ -1313,6 +1477,12 @@
               </span>
               <div><span>抖音</span><b>爱笑的小纯</b></div>
             </div>
+            <div class="contact-item">
+              <span class="platform-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" role="img"><rect x="8" y="14" width="48" height="36" rx="9" fill="#F46D5E"/><path d="M14 22l18 14 18-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 45l13-12m21 12L36 33" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+              </span>
+              <div><span>邮箱</span><b>15602268937@163.com</b></div>
+            </div>
           </div>
         </div>
         <aside class="quote-card">
@@ -1335,5 +1505,137 @@
       <span>WeChat liuchunpure · 公众号 / 抖音 爱笑的小纯</span>
     </div>
   </footer>
+  <script>
+    (() => {
+      const keyPrefix = "aixiao-like:";
+      const dbName = "aixiao-like-store";
+      const storeName = "likes";
+      const supabase = {
+        url: "https://lyjjgvxgrvrlrrzrrevc.supabase.co",
+        anonKey: "sb_publishable_kmEQrRZaFzqloL9BCuE9xQ_DHNLEszT"
+      };
+      const isSupabaseEnabled = Boolean(
+        supabase.url &&
+        supabase.anonKey &&
+        supabase.url.startsWith("https://") &&
+        !supabase.url.includes("YOUR_PROJECT_REF")
+      );
+      const apiHeaders = {
+        apikey: supabase.anonKey,
+        Authorization: `Bearer ${supabase.anonKey}`,
+        "Content-Type": "application/json"
+      };
+
+      const openLikeDb = () => new Promise((resolve) => {
+        if (!("indexedDB" in window)) {
+          resolve(null);
+          return;
+        }
+        const request = indexedDB.open(dbName, 1);
+        request.onupgradeneeded = () => {
+          request.result.createObjectStore(storeName);
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => resolve(null);
+      });
+
+      const readIndexedCount = (db, key) => new Promise((resolve) => {
+        if (!db) {
+          resolve(null);
+          return;
+        }
+        const tx = db.transaction(storeName, "readonly");
+        const request = tx.objectStore(storeName).get(key);
+        request.onsuccess = () => resolve(Number.parseInt(request.result || "0", 10) || 0);
+        request.onerror = () => resolve(null);
+      });
+
+      const writeIndexedCount = (db, key, value) => {
+        if (!db) return;
+        const tx = db.transaction(storeName, "readwrite");
+        tx.objectStore(storeName).put(String(value), key);
+      };
+
+      const readLocalCount = (key) => {
+        try {
+          return Number.parseInt(localStorage.getItem(key) || "0", 10) || 0;
+        } catch {
+          return 0;
+        }
+      };
+
+      const writeLocalCount = (key, value) => {
+        try {
+          localStorage.setItem(key, String(value));
+        } catch {}
+      };
+
+      const readRemoteCounts = async (ids) => {
+        if (!isSupabaseEnabled || !ids.length) return new Map();
+        const encodedIds = ids.map((id) => encodeURIComponent(`"${id}"`)).join(",");
+        const endpoint = `${supabase.url}/rest/v1/tool_likes?select=tool_id,count&tool_id=in.(${encodedIds})`;
+        try {
+          const response = await fetch(endpoint, { headers: apiHeaders });
+          if (!response.ok) throw new Error(`Supabase read failed: ${response.status}`);
+          const rows = await response.json();
+          return new Map(rows.map((row) => [row.tool_id, Number.parseInt(row.count || "0", 10) || 0]));
+        } catch (error) {
+          console.warn("[likes] Falling back to local counts.", error);
+          return new Map();
+        }
+      };
+
+      const incrementRemoteCount = async (id) => {
+        if (!isSupabaseEnabled) return null;
+        try {
+          const response = await fetch(`${supabase.url}/rest/v1/rpc/increment_tool_like`, {
+            method: "POST",
+            headers: apiHeaders,
+            body: JSON.stringify({ p_tool_id: id })
+          });
+          if (!response.ok) throw new Error(`Supabase increment failed: ${response.status}`);
+          const value = await response.json();
+          return Number.parseInt(value || "0", 10) || 0;
+        } catch (error) {
+          console.warn("[likes] Remote increment failed, using local count.", error);
+          return null;
+        }
+      };
+
+      const hydrateLikes = async () => {
+        const db = await openLikeDb();
+        const buttons = [...document.querySelectorAll(".like-button")];
+        const ids = buttons.map((button) => button.dataset.likeId || "card");
+        const remoteCounts = await readRemoteCounts(ids);
+
+        buttons.forEach(async (button) => {
+          const id = button.dataset.likeId || "card";
+          const countEl = button.querySelector(".like-count");
+          const storageKey = `${keyPrefix}${id}`;
+          const localCount = Math.max(readLocalCount(storageKey), await readIndexedCount(db, storageKey) || 0);
+          let count = remoteCounts.has(id) ? remoteCounts.get(id) : localCount;
+          countEl.textContent = String(count);
+          writeLocalCount(storageKey, count);
+          writeIndexedCount(db, storageKey, count);
+
+          button.addEventListener("click", async () => {
+            button.disabled = true;
+            const nextRemoteCount = await incrementRemoteCount(id);
+            count = nextRemoteCount ?? count + 1;
+            countEl.textContent = String(count);
+            writeLocalCount(storageKey, count);
+            writeIndexedCount(db, storageKey, count);
+            button.classList.add("is-liked");
+            window.setTimeout(() => {
+              button.classList.remove("is-liked");
+              button.disabled = false;
+            }, 180);
+          });
+        });
+      };
+
+      hydrateLikes();
+    })();
+  </script>
 </body>
 </html>
